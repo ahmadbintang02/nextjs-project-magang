@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# GarasiKu - Sistem Inventaris Suku Cadang Bengkel 🏍️
 
-## Getting Started
+**GarasiKu** adalah aplikasi manajemen inventaris suku cadang berbasis web yang dirancang khusus untuk mengelola ketersediaan komponen dan onderdil pada bengkel sepeda motor. Aplikasi ini menerapkan arsitektur *full-stack monolithic* (single service) menggunakan **Next.js (App Router)** dengan **TypeScript** untuk keamanan tipe data, serta menggunakan **MongoDB Atlas** sebagai penyimpanan data NoSQL.
 
-First, run the development server:
+Aplikasi ini memisahkan hak akses secara tegas antara pelanggan (publik) yang ingin memantau ketersediaan barang dan pemilik bengkel (admin) yang mengelola seluruh data inventaris.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🚀 Fitur Utama & Alur Aplikasi
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Aplikasi ini memenuhi seluruh syarat fungsionalitas penuh (CRUD) dan autentikasi yang terintegrasi dalam satu layanan:
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+### 1. Hak Akses Publik (Pelanggan / Customer)
+* **Katalog Stok Real-Time (Read):** Pelanggan dapat melihat daftar suku cadang yang tersedia di bengkel, lengkap dengan status ketersediaan (tersedia/habis), kategori barang (Oli, Busi, Kampas Rem, dll.), serta posisi rak/lokasi penyimpanan jika diperlukan.
+* **Fitur Pencarian & Filter:** Memudahkan pelanggan mencari suku cadang spesifik berdasarkan nama atau kategori tanpa harus melakukan autentikasi login.
 
-## Learn More
+### 2. Dashboard Manajemen (Admin / Pemilik Bengkel)
+* **Autentikasi Sesi Aman (NextAuth.js / Better Auth):** Mengamankan rute dashboard admin. Hanya pengguna dengan kredensial admin sah yang dapat masuk dan memanipulasi data.
+* **Tambah Suku Cadang (Create):** Admin dapat menginput barang baru yang masuk ke bengkel beserta detail nama, kategori, harga, jumlah stok, dan foto barang.
+* **Pembaruan Data & Stok (Update):** Admin dapat mengubah detail informasi barang atau memperbarui jumlah stok secara berkala (misal: saat barang terjual atau saat kulakan baru).
+* **Penghapusan Data (Delete):** Admin dapat menghapus data suku cadang dari sistem jika barang tersebut sudah tidak disediakan lagi oleh bengkel.
 
-To learn more about Next.js, take a look at the following resources:
+### 3. Modul Penyimpanan Media (In-Service Image Upload)
+* **Base64 Image Processing:** Sesuai dengan batasan *single service* tanpa penyimpanan cloud eksternal, file gambar suku cadang yang diunggah oleh admin dikonversi langsung menjadi string *Base64* di sisi klien, lalu disimpan langsung ke dalam dokumen MongoDB Atlas.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+## 🛠️ Tech Stack & Arsitektur
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+* **Framework:** Next.js (TypeScript) - App Router
+* **Styling:** Tailwind CSS
+* **Database:** MongoDB Atlas (NoSQL Document Store)
+* **Authentication:** NextAuth.js / Better Auth (Secure Session)
+* **Deployment Philosophy:** Monolithic Single-Service
