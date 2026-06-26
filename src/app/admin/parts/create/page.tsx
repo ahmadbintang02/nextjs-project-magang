@@ -1,4 +1,4 @@
-import PartForm from '@/components/PartForm';
+import PartForm from '@/components/admin/PartForm';
 
 export default function CreatePartPage() {
   return (

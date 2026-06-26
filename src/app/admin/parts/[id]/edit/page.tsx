@@ -1,6 +1,6 @@
 'use client';
 
-import PartForm from '@/components/PartForm';
+import PartForm from '@/components/admin/PartForm';
 import { useParams } from 'next/navigation';
 
 export default function EditPartPage() {

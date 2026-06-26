@@ -1,26 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
-import { headers } from "next/headers";
 
-export async function middleware(request: NextRequest) {
+export function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
 
   // Proteksi routes admin
-  if (pathname.startsWith("/admin")) {
-    try {
-      const session = await auth.api.getSession({
-        headers: await headers(),
-      });
+  if (pathname.startsWith("/admin") && pathname !== "/admin/login") {
+    // Cek apakah ada session cookie
+    const sessionCookie = request.cookies.get("better-auth.session_token");
 
-      if (!session) {
-        return NextResponse.redirect(new URL("/admin/login", request.url));
-      }
-
-      // Cek role admin (opsional, sesuaikan dengan schema Anda)
-      // if (session.user.role !== 'admin') {
-      //   return NextResponse.redirect(new URL("/dashboard", request.url));
-      // }
-    } catch (error) {
+    if (!sessionCookie) {
       return NextResponse.redirect(new URL("/admin/login", request.url));
     }
   }
