@@ -1,5 +1,5 @@
-import AdminDashboard from '@/components/admin/AdminDashboard';
+import AdminPartDashboard from '@/app/components/admin/AdminPartDashboard';
 
 export default function AdminPartsPage() {
-  return <AdminDashboard />;
+  return <AdminPartDashboard />;
 }

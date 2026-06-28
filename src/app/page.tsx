@@ -8,7 +8,7 @@ export default function Home() {
 
   useEffect(() => {
     // Redirect langsung ke dashboard
-    router.push('/dashboard');
+    router.push('/customer/dashboard');
   }, [router]);
 
   return (

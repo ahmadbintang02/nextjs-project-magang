@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { connectDB } from '@/lib/db';
-import Part from '@/models/part';
+import Part from '@/types/part';
 import { uploadImage } from '@/lib/upload';
 
 // GET /api/parts - Ambil semua parts atau filter

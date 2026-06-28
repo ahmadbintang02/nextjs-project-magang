@@ -25,7 +25,6 @@ export default function PartForm({ partId }: PartFormProps) {
   const [error, setError] = useState('');
   const [isEditing, setIsEditing] = useState(false);
 
-  // Load data jika edit
   useEffect(() => {
     if (partId) {
       loadPartData();
@@ -79,7 +78,6 @@ export default function PartForm({ partId }: PartFormProps) {
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      // Validasi file
       if (!['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(file.type)) {
         setError('Tipe file hanya boleh JPEG, PNG, WebP, atau GIF');
         return;
@@ -93,7 +91,6 @@ export default function PartForm({ partId }: PartFormProps) {
       setGambar(file);
       setError('');
 
-      // Preview
       const reader = new FileReader();
       reader.onloadend = () => {
         setGambarPreview(reader.result as string);
@@ -106,7 +103,6 @@ export default function PartForm({ partId }: PartFormProps) {
     e.preventDefault();
     setError('');
 
-    // Validasi
     if (!formData.nama || !formData.kategori || !formData.harga || !formData.stok) {
       setError('Semua field yang bertanda * harus diisi');
       return;
@@ -168,24 +164,25 @@ export default function PartForm({ partId }: PartFormProps) {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
-      {/* Header */}
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex flex-col">
+      {/* Header dengan Tombol Back & Title */}
       <div className="bg-gradient-to-r from-slate-800 to-slate-900 border-b border-slate-700 shadow-lg">
-        <div className="max-w-2xl mx-auto px-4 py-6">
-          <button
-            onClick={() => router.back()}
-            className="text-blue-400 hover:text-blue-300 flex items-center gap-2 mb-4 font-semibold transition"
-          >
-            ← Kembali
-          </button>
-          <h1 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">
-            {isEditing ? 'Edit Barang' : 'Tambah Barang Baru'}
-          </h1>
+        <div className="max-w-2xl mx-auto px-4 py-8">
+          <div className="flex items-center justify-between">
+
+            {/* Title - Tambah / Edit Barang */}
+            <h1 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">
+              {isEditing ? 'Edit Barang' : 'Tambah Barang Baru'}
+            </h1>
+
+            {/* Spacer - Untuk balance */}
+            <div className="flex-shrink-0 w-24"></div>
+          </div>
         </div>
       </div>
 
-      {/* Main Content */}
-      <main className="max-w-2xl mx-auto px-4 py-8">
+      {/* Main Content - Flex Grow untuk isi ruang */}
+      <main className="flex-1 max-w-2xl mx-auto w-full px-4 py-8">
         <div className="bg-slate-800 border border-slate-700 p-8 rounded-2xl shadow-lg hover:border-slate-600 transition">
           {error && (
             <div className="mb-6 p-4 bg-red-900/20 border border-red-700 text-red-300 rounded-lg">
@@ -287,7 +284,7 @@ export default function PartForm({ partId }: PartFormProps) {
               </label>
 
               {gambarPreview && (
-                <div className="mb-4 relative w-full h-64 rounded-lg overflow-hidden bg-slate-700 border border-slate-600">
+                <div className="mb-4 relative w-full h-48 rounded-lg overflow-hidden bg-slate-700 border border-slate-600">
                   <Image
                     src={gambarPreview}
                     alt="Preview"

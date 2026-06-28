@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Part } from '@/types/part';
 
-export default function AdminDashboard() {
+export default function AdminPartDashboard() {
   const router = useRouter();
   const [parts, setParts] = useState<Part[]>([]);
   const [loading, setLoading] = useState(true);
@@ -70,14 +70,14 @@ export default function AdminDashboard() {
             onClick={() => router.push('/admin/dashboard')}
             className="text-blue-400 hover:text-blue-300 flex items-center gap-2 mb-4 font-semibold transition"
           >
-            ← Kembali
+            Kembali
           </button>
           <div className="flex justify-between items-start">
             <div>
               <h1 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">
                 Kelola Stok Barang
               </h1>
-              <p className="text-slate-400 mt-2">Admin Dashboard</p>
+              
             </div>
             <Link
               href="/admin/parts/create"
@@ -267,8 +267,7 @@ export default function AdminDashboard() {
               🗑️ Hapus Barang?
             </h3>
             <p className="text-slate-400 mb-6">
-              Apakah Anda yakin ingin menghapus barang ini? Tindakan ini tidak bisa
-              dibatalkan.
+              Apakah Anda yakin ingin menghapus barang ini?
             </p>
             <div className="flex gap-3">
               <button
