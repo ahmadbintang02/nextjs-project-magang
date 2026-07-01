@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Part, KategoriType } from '@/types/part';
-import { KATEGORI } from '@/lib/constants';
+import { KATEGORI } from '@/lib/spare_part';
 
 interface PartFormProps {
   partId?: string;
@@ -64,9 +64,7 @@ export default function PartForm({ partId }: PartFormProps) {
   };
 
   const handleInputChange = (
-    e: React.ChangeEvent<
-      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
-    >
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
@@ -127,13 +125,10 @@ export default function PartForm({ partId }: PartFormProps) {
         fd.append('gambar', gambar);
       }
 
-      const response = await fetch(
-        isEditing ? `/api/parts/${partId}` : '/api/parts',
-        {
-          method: isEditing ? 'PUT' : 'POST',
-          body: fd,
-        }
-      );
+      const response = await fetch(isEditing ? `/api/parts/${partId}` : '/api/parts', {
+        method: isEditing ? 'PUT' : 'POST',
+        body: fd,
+      });
 
       const result = await response.json();
 
@@ -144,9 +139,7 @@ export default function PartForm({ partId }: PartFormProps) {
         setError(result.error || 'Gagal menyimpan part');
       }
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : 'Gagal menyimpan part'
-      );
+      setError(err instanceof Error ? err.message : 'Gagal menyimpan part');
     } finally {
       setLoading(false);
     }
@@ -154,9 +147,9 @@ export default function PartForm({ partId }: PartFormProps) {
 
   if (loading && isEditing && !gambarPreview) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center">
+      <div className="bg-main-gradient flex-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-16 w-16 border-4 border-slate-700 border-t-blue-500 mx-auto"></div>
+          <div className="spinner-lg"></div>
           <p className="mt-4 text-slate-400">Loading...</p>
         </div>
       </div>
@@ -164,44 +157,33 @@ export default function PartForm({ partId }: PartFormProps) {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex flex-col">
-      {/* Header dengan Tombol Back & Title */}
-      <div className="bg-gradient-to-r from-slate-800 to-slate-900 border-b border-slate-700 shadow-lg">
-        <div className="max-w-2xl mx-auto px-4 py-8">
-          <div className="flex items-center justify-between">
-
-            {/* Title - Tambah / Edit Barang */}
-            <h1 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">
-              {isEditing ? 'Edit Barang' : 'Tambah Barang Baru'}
-            </h1>
-
-            {/* Spacer - Untuk balance */}
-            <div className="flex-shrink-0 w-24"></div>
-          </div>
+    <div className="bg-main-gradient flex flex-col">
+      {/* Header */}
+      <div className="header-container">
+        <div className="header-content max-w-2xl">
+          <h1 className="header-title-medium">
+            {isEditing ? 'Edit Barang' : 'Tambah Barang Baru'}
+          </h1>
         </div>
       </div>
 
-      {/* Main Content - Flex Grow untuk isi ruang */}
+      {/* Main Content */}
       <main className="flex-1 max-w-2xl mx-auto w-full px-4 py-8">
-        <div className="bg-slate-800 border border-slate-700 p-8 rounded-2xl shadow-lg hover:border-slate-600 transition">
-          {error && (
-            <div className="mb-6 p-4 bg-red-900/20 border border-red-700 text-red-300 rounded-lg">
-              ⚠️ {error}
-            </div>
-          )}
+        <div className="card-container-large">
+          {error && <div className="alert-error mb-6">⚠️ {error}</div>}
 
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Nama Barang */}
             <div>
-              <label className="block text-sm font-bold text-slate-200 mb-2">
-                Nama Barang <span className="text-red-400">*</span>
+              <label className="form-label">
+                Nama Barang <span className="required-indicator">*</span>
               </label>
               <input
                 type="text"
                 name="nama"
                 value={formData.nama}
                 onChange={handleInputChange}
-                className="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                className="form-input"
                 placeholder="Contoh: Oil Mesran Super 20W-50 1L"
                 required
               />
@@ -209,14 +191,14 @@ export default function PartForm({ partId }: PartFormProps) {
 
             {/* Kategori */}
             <div>
-              <label className="block text-sm font-bold text-slate-200 mb-2">
-                Kategori <span className="text-red-400">*</span>
+              <label className="form-label">
+                Kategori <span className="required-indicator">*</span>
               </label>
               <select
                 name="kategori"
                 value={formData.kategori}
                 onChange={handleInputChange}
-                className="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition cursor-pointer"
+                className="form-select"
                 required
               >
                 <option value="">Pilih Kategori</option>
@@ -229,32 +211,32 @@ export default function PartForm({ partId }: PartFormProps) {
             </div>
 
             {/* Harga & Stok */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid-2-kolom">
               <div>
-                <label className="block text-sm font-bold text-slate-200 mb-2">
-                  Harga (Rp) <span className="text-red-400">*</span>
+                <label className="form-label">
+                  Harga (Rp) <span className="required-indicator">*</span>
                 </label>
                 <input
                   type="number"
                   name="harga"
                   value={formData.harga}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                  className="form-input"
                   placeholder="45000"
                   required
                   min="0"
                 />
               </div>
               <div>
-                <label className="block text-sm font-bold text-slate-200 mb-2">
-                  Stok (pcs) <span className="text-red-400">*</span>
+                <label className="form-label">
+                  Stok (pcs) <span className="required-indicator">*</span>
                 </label>
                 <input
                   type="number"
                   name="stok"
                   value={formData.stok}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                  className="form-input"
                   placeholder="10"
                   required
                   min="0"
@@ -264,14 +246,12 @@ export default function PartForm({ partId }: PartFormProps) {
 
             {/* Deskripsi */}
             <div>
-              <label className="block text-sm font-bold text-slate-200 mb-2">
-                Deskripsi
-              </label>
+              <label className="form-label">Deskripsi</label>
               <textarea
                 name="deskripsi"
                 value={formData.deskripsi}
                 onChange={handleInputChange}
-                className="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                className="form-textarea"
                 placeholder="Deskripsi detail produk (opsional)"
                 rows={4}
               />
@@ -279,22 +259,17 @@ export default function PartForm({ partId }: PartFormProps) {
 
             {/* Gambar */}
             <div>
-              <label className="block text-sm font-bold text-slate-200 mb-2">
-                Gambar {!isEditing && <span className="text-red-400">*</span>}
+              <label className="form-label">
+                Gambar {!isEditing && <span className="required-indicator">*</span>}
               </label>
 
               {gambarPreview && (
-                <div className="mb-4 relative w-full h-48 rounded-lg overflow-hidden bg-slate-700 border border-slate-600">
-                  <Image
-                    src={gambarPreview}
-                    alt="Preview"
-                    fill
-                    className="object-cover"
-                  />
+                <div className="image-preview-container">
+                  <Image src={gambarPreview} alt="Preview" fill className="object-cover" />
                 </div>
               )}
 
-              <div className="bg-slate-700 border-2 border-dashed border-slate-600 rounded-lg p-6 text-center hover:border-blue-500 transition">
+              <div className="form-dropzone">
                 <input
                   type="file"
                   accept="image/*"
@@ -303,45 +278,22 @@ export default function PartForm({ partId }: PartFormProps) {
                   id="file-input"
                   {...(isEditing ? {} : { required: true })}
                 />
-                <label
-                  htmlFor="file-input"
-                  className="cursor-pointer block"
-                >
-                  <svg
-                    className="mx-auto h-12 w-12 text-slate-500 mb-2"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                    />
+                <label htmlFor="file-input" className="cursor-pointer block">
+                  <svg className="mx-auto h-12 w-12 text-slate-500 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                   </svg>
                   <p className="text-slate-300 font-semibold">Klik atau drag gambar</p>
-                  <p className="text-slate-500 text-sm mt-1">
-                    JPEG, PNG, WebP, GIF • Max 5MB
-                  </p>
+                  <p className="text-slate-500 text-sm mt-1">JPEG, PNG, WebP, GIF • Max 5MB</p>
                 </label>
               </div>
             </div>
 
             {/* Buttons */}
             <div className="flex gap-3 pt-6 border-t border-slate-700">
-              <button
-                type="submit"
-                disabled={loading}
-                className="flex-1 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold py-3 rounded-lg transition-all transform hover:scale-105 disabled:opacity-50 disabled:hover:scale-100 shadow-lg"
-              >
+              <button type="submit" disabled={loading} className="btn-submit-half">
                 {loading ? 'Menyimpan...' : isEditing ? 'Update' : 'Tambah'}
               </button>
-              <button
-                type="button"
-                onClick={() => router.back()}
-                className="flex-1 bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold py-3 rounded-lg transition border border-slate-600 hover:border-slate-500"
-              >
+              <button type="button" onClick={() => router.back()} className="btn-flex-secondary">
                 Batal
               </button>
             </div>

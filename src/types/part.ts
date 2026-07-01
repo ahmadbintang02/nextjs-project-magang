@@ -1,22 +1,26 @@
 import mongoose, { Schema, Document } from 'mongoose';
 
-// 1. Definisikan tipe Kategori sesuai request
-export type KategoriType = 
-  | 'Oli/Minyak'
-  | 'Busi'
-  | 'Filter'
-  | 'Kampas Rem'
-  | 'Ban/Tire'
-  | 'Aki/Battery'
-  | 'Bearing/Laher'
-  | 'Seal/Packing'
-  | 'Kabel/Wire'
-  | 'Lampu/Light'
-  | 'Timing Belt'
-  | 'Coolant'
-  | 'Lainnya';
+// 1. Array konstanta tunggal (sumber utama )
+export const KATEGORI_LIST = [
+  'Oli/Minyak',
+  'Busi',
+  'Filter',
+  'Kampas Rem',
+  'Ban/Tire',
+  'Aki/Battery',
+  'Bearing/Laher',
+  'Seal/Packing',
+  'Kabel/Wire',
+  'Lampu/Light',
+  'V-Belt/Rantai',
+  'Coolant',
+  'Lainnya'
+] as const;
 
-// 2. Interface Utama yang kamu minta
+// 2. TypeScript dari array
+export type KategoriType = typeof KATEGORI_LIST[number];
+
+// 3. Interface Utama untuk Frontend / Aplikasi
 export interface Part {
   _id: string;
   nama: string;
@@ -27,15 +31,13 @@ export interface Part {
   deskripsi?: string;
 }
 
-// 3. Satukan ke Document Mongoose TANPA menulis ulang propertinya
-// Omit digunakan untuk membuang '_id' string bawaan interface Part, 
-// karena Mongoose Document sudah otomatis menyediakan properti '_id' dengan tipe yang sesuai.
+// 4. Integrasi ke Document Mongoose
 export interface IPart extends Omit<Part, '_id'>, Document {
   createdAt: Date;
   updatedAt: Date;
 }
 
-// 4. Skema Mongoose
+// 5. Skema Mongoose
 const PartSchema = new Schema<IPart>(
   {
     nama: {
@@ -45,12 +47,10 @@ const PartSchema = new Schema<IPart>(
     },
     kategori: {
       type: String,
-      // Validasi enum mongoose mengambil tipe langsung dari struktur data array agar sinkron
-      enum: [
-        'Oli/Minyak', 'Busi', 'Filter', 'Kampas Rem', 'Ban/Tire', 
-        'Aki/Battery', 'Bearing/Laher', 'Seal/Packing', 'Kabel/Wire', 
-        'Lampu/Light', 'Timing Belt', 'Coolant', 'Lainnya'
-      ],
+      // Ambil data dari array utama
+      enum: {
+        values: KATEGORI_LIST,
+      },
       required: [true, 'Kategori harus dipilih'],
     },
     harga: {
@@ -77,7 +77,6 @@ const PartSchema = new Schema<IPart>(
   }
 );
 
-// Hindari re-compile model, nama disesuaikan agar tidak bentrok dengan interface Part
 const PartModel = mongoose.models.Part || mongoose.model<IPart>('Part', PartSchema);
 
 export default PartModel;

@@ -11,7 +11,7 @@ export const KATEGORI: KategoriType[] = [
   'Seal/Packing',
   'Kabel/Wire',
   'Lampu/Light',
-  'Timing Belt',
+  'V-Belt/Rantai',
   'Coolant',
   'Lainnya',
 ];

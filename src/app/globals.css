@@ -26,8 +26,396 @@ body {
     rgb(var(--background-start-rgb));
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+@layer components {
+  /* ============================================
+     BACKGROUND & LAYOUT
+     ============================================ */
+  
+  .bg-main-gradient {
+    @apply min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900;
+  }
+  
+  .header-container {
+    @apply bg-gradient-to-r from-slate-800 to-slate-900 border-b border-slate-700 shadow-lg;
+  }
+  
+  .header-content {
+    @apply max-w-7xl mx-auto px-4 py-8;
+  }
+
+  .header-title-large {
+    @apply text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400;
+  }
+
+  .header-title-medium {
+    @apply text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400;
+  }
+
+  /* ============================================
+     FLEX UTILITIES
+     ============================================ */
+  
+  .flex-center {
+    @apply flex items-center justify-center;
+  }
+
+  .flex-between {
+    @apply flex items-center justify-between;
+  }
+
+  .flex-between-start {
+    @apply flex justify-between items-start;
+  }
+
+  .flex-start-gap {
+    @apply flex items-start gap-2;
+  }
+
+  /* ============================================
+     GRID UTILITIES
+     ============================================ */
+  
+  .grid-2-kolom {
+    @apply grid grid-cols-2 gap-4;
+  }
+
+  .grid-cols-responsive {
+    @apply grid grid-cols-1 md:grid-cols-2 gap-4;
+  }
+
+  .grid-cols-parts {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6;
+  }
+
+  /* ============================================
+     FORM & INPUT CLASSES
+     ============================================ */
+  
+  .form-label {
+    @apply block text-sm font-bold text-slate-200 mb-2;
+  }
+
+  .form-label-semi {
+    @apply block text-sm font-semibold text-slate-300;
+  }
+
+  .form-label-semi-mb {
+    @apply block text-sm font-semibold text-slate-300 mb-3;
+  }
+
+  .form-input {
+    @apply w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition;
+  }
+
+  .form-select {
+    @apply w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition cursor-pointer;
+  }
+
+  .form-textarea {
+    @apply w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition;
+  }
+
+  .form-dropzone {
+    @apply bg-slate-700 border-2 border-dashed border-slate-600 rounded-lg p-6 text-center hover:border-blue-500 transition;
+  }
+
+  /* ============================================
+     REQUIRED INDICATOR
+     ============================================ */
+  
+  .required-indicator {
+    @apply text-red-400;
+  }
+
+  /* ============================================
+     BUTTON CLASSES
+     ============================================ */
+  
+  .btn-primary {
+    @apply w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold py-3 rounded-lg transition-all transform hover:scale-105 disabled:opacity-50 disabled:hover:scale-100 shadow-lg;
+  }
+
+  .btn-secondary {
+    @apply w-full block text-center bg-slate-700 hover:bg-slate-600 text-slate-200 font-semibold py-3 rounded-lg transition border border-slate-600 hover:border-slate-500;
+  }
+
+  .btn-flex-secondary {
+    @apply flex-1 bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold py-3 rounded-lg transition border border-slate-600 hover:border-slate-500;
+  }
+
+  .btn-submit-half {
+    @apply flex-1 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold py-3 rounded-lg transition-all transform hover:scale-105 disabled:opacity-50 disabled:hover:scale-100 shadow-lg;
+  }
+
+  .btn-success {
+    @apply bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white px-6 py-3 rounded-lg hover:shadow-lg transition-all transform hover:scale-105 font-semibold shadow-lg;
+  }
+
+  .btn-danger {
+    @apply bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white px-6 py-3 rounded-lg font-semibold transition;
+  }
+
+  .btn-edit {
+    @apply bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition transform hover:scale-105;
+  }
+
+  .btn-delete {
+    @apply bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition transform hover:scale-105;
+  }
+
+  .btn-orange-login {
+    @apply bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white px-6 py-3 rounded-lg font-medium transition-all transform hover:scale-105 shadow-lg;
+  }
+
+  .btn-link {
+    @apply text-blue-400 hover:text-blue-300 flex items-center gap-2 mb-4 font-semibold transition;
+  }
+
+  .btn-modal-cancel {
+    @apply flex-1 bg-slate-700 hover:bg-slate-600 text-slate-200 py-2 rounded-lg transition font-semibold disabled:opacity-50;
+  }
+
+  .btn-modal-delete {
+    @apply flex-1 bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white py-2 rounded-lg transition font-semibold disabled:opacity-50;
+  }
+
+  .btn-modal-close {
+    @apply w-full bg-gradient-to-r from-slate-700 to-slate-800 hover:from-slate-600 hover:to-slate-700 text-slate-200 py-3 rounded-lg font-semibold transition-all border border-slate-600 hover:border-slate-500;
+  }
+
+  /* ============================================
+     CARD & CONTAINERS
+     ============================================ */
+  
+  .card-container-large {
+    @apply bg-slate-800 border border-slate-700 p-8 rounded-2xl shadow-lg hover:border-slate-600 transition;
+  }
+
+  .card-container-medium {
+    @apply bg-slate-800 border border-slate-700 p-6 rounded-xl shadow-lg hover:border-slate-600 transition;
+  }
+
+  .card-interactive {
+    @apply bg-slate-800 border border-slate-700 p-6 rounded-xl hover:border-blue-500 hover:shadow-lg transition cursor-pointer;
+  }
+
+  .card-login {
+    @apply max-w-md w-full card-container-large shadow-2xl;
+  }
+
+  .customer-card {
+    @apply bg-slate-800 border border-slate-700 rounded-xl overflow-hidden hover:border-blue-500 hover:shadow-2xl transition-all transform hover:-translate-y-2 cursor-pointer;
+  }
+
+  .customer-card-image-container {
+    @apply relative h-56 bg-gradient-to-br from-slate-700 to-slate-900 overflow-hidden;
+  }
+
+  /* ============================================
+     TABLES
+     ============================================ */
+  
+  .table-container {
+    @apply bg-slate-800 border border-slate-700 rounded-xl shadow-lg overflow-hidden hover:border-slate-600 transition;
+  }
+
+  .table-header {
+    @apply bg-gradient-to-r from-slate-700 to-slate-800 border-b border-slate-700;
+  }
+
+  .table-th {
+    @apply px-6 py-4 text-left text-sm font-bold text-slate-200;
+  }
+
+  .table-row {
+    @apply hover:bg-slate-700/50 transition;
+  }
+
+  /* ============================================
+     IMAGE CONTAINERS
+     ============================================ */
+  
+  .image-container-small {
+    @apply relative w-14 h-14 rounded-lg overflow-hidden bg-slate-700;
+  }
+
+  .image-preview-container {
+    @apply mb-4 relative w-full h-48 rounded-lg overflow-hidden bg-slate-700 border border-slate-600;
+  }
+
+  .image-container-modal {
+    @apply relative h-96 bg-gradient-to-br from-slate-700 to-slate-900 rounded-xl overflow-hidden;
+  }
+
+  /* ============================================
+     MODALS & OVERLAYS
+     ============================================ */
+  
+  .modal-backdrop {
+    @apply fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50;
+  }
+
+  .modal-content-sm {
+    @apply bg-slate-800 border border-slate-700 rounded-2xl p-6 max-w-sm mx-auto shadow-2xl;
+  }
+
+  .modal-content-lg {
+    @apply bg-slate-800 border border-slate-700 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl;
+  }
+
+  .modal-detail-box {
+    @apply bg-slate-700/50 border border-slate-600 p-4 rounded-lg;
+  }
+
+  /* ============================================
+     BADGES & STATUS
+     ============================================ */
+  
+  .badge-blue {
+    @apply inline-block bg-gradient-to-r from-blue-600 to-blue-700 text-white text-xs px-3 py-1 rounded-full font-semibold;
+  }
+
+  .badge-blue-shadow {
+    @apply inline-block bg-gradient-to-r from-blue-600 to-blue-700 text-white text-xs px-3 py-1 rounded-full font-semibold shadow-md;
+  }
+
+  .badge-blue-lg {
+    @apply inline-block bg-gradient-to-r from-blue-600 to-blue-700 text-white text-sm px-4 py-2 rounded-lg font-semibold shadow-md;
+  }
+
+  .badge-status {
+    @apply font-bold text-sm px-3 py-1 rounded-lg;
+  }
+
+  .badge-status-green {
+    @apply badge-status bg-green-900/30 text-green-400;
+  }
+
+  .badge-status-red {
+    @apply badge-status bg-red-900/30 text-red-400;
+  }
+
+  .stock-available {
+    @apply text-green-400;
+  }
+
+  .stock-empty {
+    @apply text-red-400;
+  }
+
+  /* ============================================
+     TYPOGRAPHY & TEXT
+     ============================================ */
+  
+  .text-price-sm {
+    @apply text-sm font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange-400;
+  }
+
+  .text-price-medium {
+    @apply text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange-400;
+  }
+
+  .text-price-lg {
+    @apply text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange-400;
+  }
+
+  .subtitle-sm {
+    @apply text-slate-400 text-sm;
+  }
+
+  .text-xs-muted {
+    @apply text-xs text-slate-400;
+  }
+
+  /* ============================================
+     SPINNERS & LOADERS
+     ============================================ */
+  
+  .spinner-lg {
+    @apply animate-spin rounded-full h-16 w-16 border-4 border-slate-700 border-t-blue-500 mx-auto;
+  }
+
+  .spinner-sm {
+    @apply animate-spin h-5 w-5;
+  }
+
+  /* ============================================
+     ALERTS
+     ============================================ */
+  
+  .alert-error {
+    @apply p-4 bg-red-900/20 border border-red-700 text-red-300 rounded-lg;
+  }
+
+  .alert-error-sm {
+    @apply p-4 bg-red-900/20 border border-red-700 text-red-300 rounded-lg text-sm flex-start-gap;
+  }
+
+  /* ============================================
+     SPECIAL CONTAINERS
+     ============================================ */
+  
+  .icon-lock-container {
+    @apply inline-block bg-gradient-to-r from-orange-500 to-orange-600 p-3 rounded-lg mb-4;
+  }
+
+  .divider-text {
+    @apply px-2 bg-slate-800 text-slate-500;
+  }
+
+  .empty-state {
+    @apply text-center py-20;
+  }
+
+  .empty-state-card {
+    @apply text-center py-20 bg-slate-800 border border-slate-700 rounded-xl;
+  }
+
+  .empty-state-icon {
+    @apply mx-auto h-16 w-16 text-slate-700 mb-6;
+  }
+
+  .empty-state-title {
+    @apply text-xl font-bold text-slate-200 mb-2;
+  }
+
+  .empty-state-text {
+    @apply text-slate-400 mb-6;
+  }
+
+  /* ============================================
+     ADMIN DASHBOARD SPECIFIC
+     ============================================ */
+  
+  .admin-dashboard-loading {
+    @apply flex justify-center items-center h-screen;
+  }
+
+  .admin-dashboard-title {
+    @apply text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400 mb-2;
+  }
+
+  .admin-dashboard-welcome {
+    @apply text-slate-400;
+  }
+
+  .admin-dashboard-main {
+    @apply max-w-7xl mx-auto px-4 py-8;
+  }
+
+  .admin-dashboard-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 gap-6;
+  }
+
+  .admin-dashboard-card-title {
+    @apply text-2xl font-bold text-slate-100 mb-2;
+  }
+
+  .admin-dashboard-card-desc {
+    @apply text-slate-400;
+  }
+
+  .admin-dashboard-logout-wrapper {
+    @apply mt-8;
   }
 }
