@@ -31,4 +31,3 @@ Aplikasi ini memenuhi seluruh syarat fungsionalitas penuh (CRUD) dan autentikasi
 * **Styling:** Tailwind CSS
 * **Database:** MongoDB Atlas (NoSQL Document Store)
 * **Authentication:** NextAuth.js / Better Auth (Secure Session)
-* **Deployment Philosophy:** Monolithic Single-Service
